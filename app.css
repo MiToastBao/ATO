@@ -857,8 +857,8 @@ span.stat-ico, span.res-ico { display: inline-block; flex: none; }
 .battle-card-marks { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
 .x-fold > .battle-card-marks { padding: 0 10px 8px; }
 .battle-card-mark.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hero-gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); align-items: start; gap: 12px; margin: 8px 0; }
-.hero-gear-card { min-width: 0; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.hero-gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 282px), 1fr)); align-items: start; gap: 12px; margin: 8px 0; }
+.hero-gear-card { min-width: 0; max-width: 324px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
 .hero-gear-body { min-width: 0; overflow-wrap: anywhere; }
 .hero-gear-art { margin-top: 8px; min-width: 0; }
 .hero-gear-picture + .hero-gear-picture { margin-top: 8px; }
@@ -889,15 +889,6 @@ span.stat-ico, span.res-ico { display: inline-block; flex: none; }
 .hero-combat-tabs.tabs { position: static; flex: 1 0 min(100%, 168px); min-width: 0; padding: 0; z-index: auto; }
 .hero-combat-tabs .tab { flex: 1 1 0; min-width: 0; padding-inline: 6px; text-align: center; white-space: normal; overflow-wrap: anywhere; }
 .hero-combat-toolbar .battle-card-tools { margin: 0 0 0 auto; }
-.hero-gear-size { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.hero-gear-size .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-.hero-gear-medium .hero-gear-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 282px), 1fr)); }
-.hero-gear-medium .hero-gear-card { max-width: 324px; }
-.hero-gear-small .hero-gear-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
-.hero-gear-small .hero-gear-card { display: grid; gap: 8px; grid-template-columns: 76px minmax(0, 1fr); align-items: start; }
-.hero-gear-small .hero-gear-art { grid-row: 1; grid-column: 1; margin-top: 0; }
-.hero-gear-small .hero-gear-body { grid-row: 1; grid-column: 2; }
 .hero-gear-card .battle-card-mark { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 /* #775: keep the active name and the official subtitle in the same wrapping column. */
