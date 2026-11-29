@@ -857,10 +857,18 @@ span.stat-ico, span.res-ico { display: inline-block; flex: none; }
 .battle-card-marks { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
 .x-fold > .battle-card-marks { padding: 0 10px 8px; }
 .battle-card-mark.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hero-gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 282px), 1fr)); align-items: start; gap: 12px; margin: 8px 0; }
-.hero-gear-card { min-width: 0; max-width: 324px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+
+/* 修正清單 #801 (使用者 2026-11-29 07:49 / 07:54): when only one card fits (phone portrait, a narrow split pane) the
+   card fills the whole width and the medium picture (#800) sits centred in it. When two or more fit (tablet portrait
+   and landscape, phone landscape, desktop) the cards keep the medium width and the row is centred with only the 12 px
+   gap between them, as in tablet landscape — no wide blank strip between two cards. 576 px = two 282 px cards + gap. */
+.hero-gear-list { container: herogear / inline-size; }
+.hero-gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 282px), 324px)); justify-content: center;
+  align-items: start; gap: 12px; margin: 8px 0; }
+@container herogear (max-width: 575.98px) { .hero-gear-grid { grid-template-columns: minmax(0, 1fr); } }
+.hero-gear-card { min-width: 0; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
 .hero-gear-body { min-width: 0; overflow-wrap: anywhere; }
-.hero-gear-art { margin-top: 8px; min-width: 0; }
+.hero-gear-art { width: 100%; max-width: 308px; margin: 8px auto 0; min-width: 0; }
 .hero-gear-picture + .hero-gear-picture { margin-top: 8px; }
 .hero-gear-picture { position: relative; width: 100%; min-height: var(--tap);
   border: 1px solid var(--line); border-radius: 6px; background: var(--ground); color: var(--ink); }
