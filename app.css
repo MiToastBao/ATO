@@ -1473,6 +1473,12 @@ span.stat-ico, span.res-ico { display: inline-block; flex: none; }
 @media (max-width: 599px) and (min-height: 501px) { .map-actions.three .btn.act small { display: none; } .map-actions.three { gap: 6px; padding-left: 12px; padding-right: 12px; } } /* (a phone upright: the three keep one line each) */
 
 
+/* #807: prior-run marker comparison in the tile dialog */
+.tile-mark-history { margin: .75rem 0 0; }
+.tile-mark-history > div { padding: .55rem 0; border-top: 1px solid var(--line); }
+.tile-mark-history dt { font-weight: 700; }
+.tile-mark-history dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+
 /* menu-save-nav.css */
 /* main menu, host game, new campaign, save panel, bottom bar, navigation sheet (official icons) */
 
