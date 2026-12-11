@@ -1780,6 +1780,9 @@ html.side-dragging, html.side-dragging * { user-select: none; -webkit-user-selec
 .app.side-open > .overlay { right: var(--sidew); }
 /* 修正清單 #666 (使用者 2026-11-05): read in the pane — the reading bar is a row of its own at the pane's bottom (not over the main screen) */
 .app.side-open .side-pane > .tts-bar, .app.with-bb .side-pane > .tts-bar { position: relative; left: auto; right: auto; bottom: auto; flex: none; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+/* 修正清單 #866: a hero's own page in the pane — 「‹ 阿爾戈英雄」 at the left, the title beside it (not crowding the right edge) */
+.arg-side-bar.arg-side-info { justify-content: flex-start; align-items: center; gap: 12px; padding: 0 4px; }
+.arg-side-info b { font-size: 1.05rem; }
 
 /* speech.css */
 /* 修正清單 #410: reading aloud — the 「朗讀」 button next to a title, the bar above the bottom bar while it reads */
@@ -2166,6 +2169,89 @@ html.side-dragging, html.side-dragging * { user-select: none; -webkit-user-selec
 .sc-tokens { position: relative; }
 .sc-fb.below { bottom: auto; top: calc(100% + 6px); }
 
+/* 修正清單 #847～#851 (v1.0.137): the 駭物修正值, the 部位／指令牌庫, the 激化 tags, the wound cards */
+.pd-mods { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.pd-mod { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.pd-mod-t { min-width: 5.6em; padding: 0 2px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pd-mod-b { width: 40px; height: 40px; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; border-radius: 999px; }
+.pd-mod-b:active { background: var(--accent-soft); }
+.pd-mod.up { border-color: #1F4E8C; background: #E5EEF9; } .pd-mod.up .pd-mod-t { color: #163A69; }
+.pd-mod.down { border-color: #8E2B25; background: #FBEDEC; } .pd-mod.down .pd-mod-t { color: #8E2B25; }
+@media (max-width: 420px) { .pd-mod-t { min-width: 4.8em; font-size: .9rem; } .pd-mod-b { width: 36px; } }
+/* the back sign: 部位卡 bronze, 指令卡 slate; the level as a roman numeral */
+.pd-back { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 90px; border-radius: 8px; border: 2px solid; line-height: 1.1; box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
+.pd-back small { font-size: .72rem; font-weight: 700; }
+.pd-back b { font-family: var(--serif); font-size: 2rem; }
+.pd-back.pd-loc { background: #6E4A22; border-color: #B88A4A; color: #F6E7C8; }
+.pd-back.pd-cmd { background: #27343D; border-color: #7D8C96; color: #E6EDF1; }
+.pd-back.none { background: var(--panel); border-style: dashed; border-color: var(--line); color: var(--ink-2); box-shadow: none; }
+.pd-box { margin: 4px 0 12px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.pd-box.pd-none { display: flex; justify-content: flex-start; }
+.pd-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.pd-counts { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pd-tools { margin: 0; }
+.pd-shown { margin-top: 10px; }
+.pd-acts { margin-top: 8px; }
+.pd-all-h { margin: 12px 0 6px; }
+/* 激化 */
+.pd-tag { margin: 0 0 12px; padding: 10px; border: 1px solid var(--line); border-left: 6px solid var(--bronze-1); border-radius: var(--r); background: var(--panel); }
+.pd-tag-h { margin: 0 0 8px; font-size: 1.05rem; }
+.pd-cols { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 600px) { .pd-cols { grid-template-columns: 1fr 1fr; } }
+.pd-col h3 { margin: 0 0 6px; font-size: .95rem; color: var(--ink-2); }
+.pd-step { display: block; width: 100%; min-height: var(--tap); margin: 0 0 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.pd-step.on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.pd-step.done { background: var(--panel); color: var(--ink-2); border-style: dashed; font-weight: 400; cursor: default; }
+.pd-info { margin: 0 0 6px; }
+.pd-done { margin: 8px 0; }
+.pd-done summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-weight: 700; }
+.pd-done li { margin: 0 0 8px; }
+.pd-lines { margin: 0; padding-left: 1.6em; }
+.pd-lines li { margin: 0 0 4px; }
+/* the wound pile: 單次傷口／二次傷口 with their pictures */
+.pd-wounds { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+.pd-wcard { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pd-wcard > span:not(.sc-stepper) { white-space: nowrap; } /* (a narrow phone: the name never one character a line) */
+.pd-wbtn { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pd-wimg { display: block; width: 52px; height: 72px; object-fit: cover; border-radius: 5px; background: var(--line-2); }
+.pd-pile-acts { margin-top: 4px; }
+/* 棄牌堆與卡片位置 */
+.pd-seg { margin: 0 0 8px; }
+.pd-where { list-style: none; margin: 0; padding: 0; }
+.pd-where li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; row-gap: 2px; padding: 4px 0; border-bottom: 1px solid var(--line-2); }
+.pd-where .pc-name { grid-column: 1; min-width: 0; }
+.pd-where .pd-place { grid-column: 1; padding-left: 4px; }
+.pd-where li > .btn { grid-column: 2; grid-row: 1 / span 2; }
+.pd-place { color: var(--ink-2); }
+.pd-res { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.pd-res-b { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; cursor: zoom-in; }
+.pd-res-pic { width: 100%; }
+/* 修正清單 #854: a secret 狀態卡 not unlocked yet */
+.cd-locked .cd-add-nm { color: var(--ink-2); }
+/* 修正清單 #865: 一鍵激化 */
+.pd-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: 8px; margin: 0 0 10px; }
+.pd-key { width: 100%; min-height: var(--tap); text-align: left; white-space: normal; }
+.pd-open-n { flex-wrap: wrap; margin: 0 0 10px; }
+.pd-wait { margin: 0 0 12px; padding: 10px; border: 1px solid var(--line); border-left: 6px solid var(--bronze-1); border-radius: var(--r); background: var(--panel); }
+.pd-wait ul { list-style: none; margin: 0; padding: 0; }
+.pd-wait li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 0; border-top: 1px solid var(--line-2); }
+.pd-wait li > span { flex: 1 1 12em; font-weight: 700; }
+.pd-run { margin: 0 0 10px; }
+.pd-run-h { margin: 0 0 6px; font-size: 1rem; }
+/* 修正清單 #867: extra 單次／二次傷口 with the wound */
+.pd-extra { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 4px; }
+.pd-extra-i { display: inline-flex; align-items: center; gap: 8px; }
+.pd-extra-i > span:first-child { white-space: nowrap; }
+/* 修正清單 #868: the drawn card's keys under the big picture */
+.pd-vacts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pd-vacts .pd-extra { margin: 0; width: 100%; }
+.pd-acts .pd-extra { width: 100%; }
+/* 修正清單 #869: 駭物血量 on its own line under the board */
+.pc-hpline { justify-content: center; margin: 4px 0 6px; }
+.pc-hpline .pc-hp-w { font-weight: 400; }
+.pc-hpline.hit .pc-hp-w { color: var(--danger, #b3261e); font-weight: 700; }
+.tr-num .btn.pd-open-go { font-size: inherit; font-weight: 700; } /* (#865: 「執行 N 次」 like the keys above, not like － ＋) */
+
 /* tech.css */
 /* technology + armory panels: official icons (tech.jsx) */
 
@@ -2456,8 +2542,9 @@ button.lo-title { background: none; border: 0; padding: 8px 4px; text-align: lef
 .tr-out-row .btn { flex: none; white-space: nowrap; } /* (320 wide: 「加回」 broke into two lines) */
 .tr-pickview .kc-pick-h .tr-tag { align-self: center; }
 /* 修正清單 #823: 本場抽到的卡 (in the order drawn) */
-.tr-log { margin: 0 0 8px; }
-.tr-log-l { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); max-height: calc(var(--tap) * 4.5); overflow-y: auto; overscroll-behavior: contain; } /* (about four rows; scrolls, the latest shown) */
+.tr-log-l { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line-2); } /* 修正清單 #858: its own tab 歷史紀錄, the whole list */
+.tr-log-none { margin: 12px 0; }
+.tr-peek-note { margin: 0 0 6px; }
 .tr-log-l li { border-bottom: 1px solid var(--line-2); }
 .tr-log-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: 100%; min-height: var(--tap); padding: 4px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .tr-log-i { flex: none; min-width: 1.8em; font-weight: 800; text-align: center; }
@@ -2485,6 +2572,9 @@ button.lo-title { background: none; border: 0; padding: 8px 4px; text-align: lef
 .cd-add-nm { font-weight: 700; font-size: .88rem; text-align: center; line-height: 1.3; }
 .cd-tok-n { align-self: center; padding: 0 6px; color: #fff; font-weight: 800; }
 .pv-bar .btn.kc-act.cd-tok { min-width: 48px; font-size: 1.2rem; }
+/* 修正清單 #859: a 創傷卡 held in the 玩家狀態區 (阿爾戈英雄 page) — dark red, apart from the 狀態卡 colours */
+.cd-chip.trauma { border-color: #8E2B25; background: #FBE9E7; color: #6B1F1A; }
+.tr-tag.who { background: #FBE9E7; color: #6B1F1A; }
 
 /* update.css */
 /* update banner (修正清單 #64) */
