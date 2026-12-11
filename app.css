@@ -2389,6 +2389,73 @@ button.lo-title { background: none; border: 0; padding: 8px 4px; text-align: lef
 .ft-count { font-family: var(--sans, inherit); font-size: .82rem; font-weight: 600; color: var(--ink-2); }
 .fated-sec.open .fated-head { margin-bottom: 4px; }
 
+/* trauma.css */
+/* 修正清單 #810～#815: the 創傷卡 page (it uses the 探索卡 page's lists, tabs and keys — kcards.css — and adds these) */
+.tr-top { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 2px 0 6px; }
+.tr-tabs button { padding-left: 8px; padding-right: 8px; }
+/* the deck's back and how many cards */
+.tr-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 2px; }
+.tr-head-back { flex: none; width: 64px; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.tr-head-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tr-head-txt b { font-size: 1.05rem; }
+.tr-head-txt small { color: var(--ink-2); font-size: .82rem; line-height: 1.4; }
+.kc-pic.tr-back { border-radius: 6px; }
+/* the little labels: 僅限故事集 II, 狀態創傷（身體）, 本場戰鬥, the deck */
+.tr-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); font-size: .76rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.tr-tag.only { border-color: #6C5A2E; color: #5A4A22; background: #F6EFDD; }
+.tr-tag.st { border-color: #8E2B25; color: #8E2B25; background: #FBEDEC; }
+.tr-tag.btl { border-color: var(--ink); color: #fff; background: var(--ink); }
+.tr-tag.dk { color: var(--ink-2); }
+/* 極度兇險 */
+.tr-massive { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 10px; border-radius: var(--r); background: #FBEDEC; }
+.tr-massive-h { font-weight: 700; }
+.tr-massive .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); opacity: 1; }
+/* 查看牌堆頂: how many, then the cards in order */
+.tr-num { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tr-num .btn { min-width: var(--tap); font-size: 1.2rem; font-weight: 800; }
+.tr-num-v { min-width: 2ch; text-align: center; font-size: 1.4rem; }
+.tr-peek { list-style: none; margin: 8px 0 0; padding: 0; }
+.tr-peek-row { display: grid; grid-template-columns: 2em 56px 1fr; grid-template-areas: "i pic nm" "i pic btns"; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+.tr-peek-row.bot { background: #F1F3F2; }
+.tr-peek-i { grid-area: i; font-weight: 800; font-size: 1.1rem; text-align: center; }
+.tr-peek-pic { grid-area: pic; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.tr-peek-nm { grid-area: nm; font-weight: 700; overflow-wrap: anywhere; }
+.tr-peek-btns { grid-area: btns; display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-peek-btns .btn { min-height: 40px; min-width: 44px; padding: 4px 10px; }
+/* 生死關頭: the cards face down */
+.tr-fan { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+.tr-fan { grid-template-columns: repeat(auto-fill, minmax(clamp(76px, 15cqw, 130px), 1fr)); } /* (a tablet or computer: bigger cards; a browser without cqw keeps the line above) */
+.tr-fan li { min-width: 0; transition: transform .25s ease, opacity .25s ease; }
+.tr-fan li.dim { opacity: .35; }
+.tr-fan li.on { grid-column: span 2; grid-row: span 2; }
+.tr-fan-card { display: block; width: 100%; padding: 0; border: 2px solid transparent; border-radius: 9px; background: none; cursor: pointer; }
+.tr-fan-card:not(:disabled):hover, .tr-fan-card:focus-visible { border-color: #FFD54A; transform: translateY(-3px); }
+.tr-fan-card:disabled { cursor: default; }
+.tr-fan li.on .tr-fan-card { border-color: var(--ink); cursor: zoom-in; }
+.tr-fan-res { margin: 8px 0 0; padding: 8px 12px; border-radius: var(--r); font-size: 1.1rem; }
+.tr-fan-res.die { background: #8E2B25; color: #fff; }
+.tr-fan-res.live { background: #E3F0E6; color: #1F4D2B; border: 1px solid #9CC4A6; }
+/* a phone turned sideways: little height — small cards, the turned one too (tap it for the big picture) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .tr-fan { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+  .tr-fan li.on { grid-column: span 1; grid-row: span 1; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-fan li, .tr-fan-card { transition: none; } .tr-fan-card:not(:disabled):hover { transform: none; } }
+/* 設定 */
+.tr-set { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.tr-set h4 { margin: 12px 0 0; font-size: 1rem; }
+.tr-set .fine { margin: 0; }
+.tr-story button { min-width: 3.2em; }
+.tr-story button.on { background: var(--ink); color: #fff; opacity: 1; }
+.tr-setup .kc-to .seg button { min-width: 3em; }
+/* 不在牌堆的卡 */
+.tr-out { margin-top: 18px; }
+.tr-out-h { min-height: var(--tap); display: flex; align-items: center; gap: 8px; padding: 0 4px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.tr-out-row { gap: 8px; padding: 6px 4px; }
+.tr-out-row .kc-nm { flex: 1 1 auto; font-weight: 700; min-width: 0; }
+.tr-out-row .btn { flex: none; white-space: nowrap; } /* (320 wide: 「加回」 broke into two lines) */
+.tr-pickview .kc-pick-h .tr-tag { align-self: center; }
+
 /* update.css */
 /* update banner (修正清單 #64) */
 .upd-bar { position: fixed; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top)); z-index: 125; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
