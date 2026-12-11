@@ -2455,6 +2455,36 @@ button.lo-title { background: none; border: 0; padding: 8px 4px; text-align: lef
 .tr-out-row .kc-nm { flex: 1 1 auto; font-weight: 700; min-width: 0; }
 .tr-out-row .btn { flex: none; white-space: nowrap; } /* (320 wide: 「加回」 broke into two lines) */
 .tr-pickview .kc-pick-h .tr-tag { align-self: center; }
+/* 修正清單 #823: 本場抽到的卡 (in the order drawn) */
+.tr-log { margin: 0 0 8px; }
+.tr-log-l { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); max-height: calc(var(--tap) * 4.5); overflow-y: auto; overscroll-behavior: contain; } /* (about four rows; scrolls, the latest shown) */
+.tr-log-l li { border-bottom: 1px solid var(--line-2); }
+.tr-log-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: 100%; min-height: var(--tap); padding: 4px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.tr-log-i { flex: none; min-width: 1.8em; font-weight: 800; text-align: center; }
+.tr-log-row .kc-nm { flex: 1 1 8em; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+/* 修正清單 #825: AM0360 (覺醒為哈迪斯 if you can, else death) — neither the green nor the red one */
+.tr-fan-res.maybe { background: #2B2B2B; color: #fff; }
+/* 修正清單 #829: 狀態卡 — the page, the chips (here and on the 阿爾戈英雄 page), the 克拉托斯／摩羅斯 draw */
+.cd-people { list-style: none; margin: 4px 0 0; padding: 0; }
+.cd-person { display: flex; flex-direction: column; gap: 6px; padding: 10px 4px; border-bottom: 1px solid var(--line-2); }
+.cd-who { font-size: 1.02rem; }
+.cd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cd-chip { min-height: 40px; padding: 4px 12px; border-radius: 999px; border: 1px solid #A8752E; background: #FFF3DC; color: #4E3510; font: inherit; font-weight: 700; cursor: zoom-in; display: inline-flex; align-items: center; gap: 6px; }
+.cd-chip.kratos { border-color: #3B3B3B; background: #ECECEC; color: #1E1E1E; }
+.cd-chip.moros { border-color: #1F4E8C; background: #E5EEF9; color: #163A69; }
+.cd-chip-n { min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: #8E2B25; color: #fff; text-align: center; font-size: .85rem; }
+.cd-chips.small { margin-top: 6px; }
+.cd-chips.small .cd-chip { min-height: 34px; padding: 2px 10px; font-size: .88rem; }
+@media (max-width: 420px) { .cd-chips.small .cd-chip { min-height: 32px; padding: 2px 8px; font-size: .8rem; } }
+.cd-give { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.cd-give .btn.cd-had { border-color: #8E2B25; color: #8E2B25; }
+.cd-fan-res { background: #2B2B2B; color: #fff; }
+.cd-add { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.cd-add-b { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 4px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+.cd-add-pic { width: 100%; }
+.cd-add-nm { font-weight: 700; font-size: .88rem; text-align: center; line-height: 1.3; }
+.cd-tok-n { align-self: center; padding: 0 6px; color: #fff; font-weight: 800; }
+.pv-bar .btn.kc-act.cd-tok { min-width: 48px; font-size: 1.2rem; }
 
 /* update.css */
 /* update banner (修正清單 #64) */
