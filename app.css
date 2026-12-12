@@ -2251,6 +2251,16 @@ html.side-dragging, html.side-dragging * { user-select: none; -webkit-user-selec
 .pc-hpline .pc-hp-w { font-weight: 400; }
 .pc-hpline.hit .pc-hp-w { color: var(--danger, #b3261e); font-weight: 700; }
 .tr-num .btn.pd-open-go { font-size: inherit; font-weight: 700; } /* (#865: 「執行 N 次」 like the keys above, not like － ＋) */
+/* 修正清單 #885 (GPT 複查, 使用者 07:41): a phone held sideways — the drawn card on the left at full height, its keys on the right
+   (stacked under it the picture was only ~180 px high and its text could not be read) */
+@media (orientation: landscape) and (max-height: 560px) {
+  .pv:has(.pd-vacts) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 48%); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top foot" "box foot"; }
+  .pv:has(.pd-vacts) > .pv-top { grid-area: top; }
+  .pv:has(.pd-vacts) > .pv-box { grid-area: box; }
+  .pv:has(.pd-vacts) > .pv-foot { grid-area: foot; min-height: 0; overflow-y: auto; justify-content: center; border-left: 1px solid rgba(255, 255, 255, .2); }
+  .pv:has(.pd-vacts) .pv-bar { justify-content: flex-start; padding-left: 12px; }
+  .pv:has(.pd-vacts) .pd-vacts { width: 100%; }
+}
 
 /* tech.css */
 /* technology + armory panels: official icons (tech.jsx) */
@@ -2665,3 +2675,6 @@ button.lo-title { background: none; border: 0; padding: 8px 4px; text-align: lef
 .x-tag-g { background: #5A5A5A; }
 /* 修正清單 #492: a note's number above the line (前行之旅 「海馬¹」) — small, and the line keeps its height */
 .sb-sec sup, .x-text sup, .sb-sec sub, .x-text sub { font-size: .68em; line-height: 0; }
+/* 修正清單 #881: a token printed as a circled icon (直達列車 「正面速度（…）標記」) — the official icon inside a thin ring */
+.x-tok { display: inline-flex; align-items: center; justify-content: center; width: 1.45em; height: 1.45em; margin: 0 1px; border: 1.5px solid currentColor; border-radius: 50%; vertical-align: -0.38em; box-sizing: border-box; }
+.x-tok img.ri { height: .95em; width: auto; vertical-align: 0; margin: 0; }
