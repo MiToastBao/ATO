@@ -2264,6 +2264,8 @@ html.side-dragging, html.side-dragging * { user-select: none; -webkit-user-selec
 /* 修正清單 #916: the 替代激化 bonus waiting for 確認 */
 .pd-pend { border: 1px solid var(--accent, #2e6b64); border-radius: 8px; padding: 8px 10px; background: color-mix(in srgb, var(--accent, #2e6b64) 8%, transparent); }
 .pd-pend-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--accent, #2e6b64); border-radius: 8px; }
+/* 修正清單 #923: the 激化加值 inside a 修正值, under its number */
+.pd-mod-e { display: block; font-size: .85em; font-weight: 400; line-height: 1.15; }
 
 /* tech.css */
 /* technology + armory panels: official icons (tech.jsx) */
