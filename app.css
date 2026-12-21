@@ -2178,6 +2178,20 @@ html.side-dragging, html.side-dragging * { user-select: none; -webkit-user-selec
 .pd-mod.up { border-color: #1F4E8C; background: #E5EEF9; } .pd-mod.up .pd-mod-t { color: #163A69; }
 .pd-mod.down { border-color: #8E2B25; background: #FBEDEC; } .pd-mod.down .pd-mod-t { color: #8E2B25; }
 @media (max-width: 420px) { .pd-mod-t { min-width: 4.8em; font-size: .9rem; } .pd-mod-b { width: 36px; } }
+/* 修正清單 #932: 駭物增益 — under the board only the ones not 0, as words; the ◀ ▶ in the window */
+.pd-mod-ro .pd-mod-t { min-width: 0; padding: 8px 14px; white-space: normal; }
+.pd-mods-ed { flex-direction: column; align-items: stretch; margin: 0; }
+.pd-mods-ed .pd-mod { justify-content: space-between; }
+.pd-mods-ed .pd-mod-t { flex: 1; }
+/* 修正清單 #933: 移除區 */
+.pd-rm-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 0; }
+.pd-rm { list-style: none; margin: 0; padding: 0; }
+.pd-rm li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+.pd-rm li:first-child { border-top: 0; }
+.pd-rm-pic { flex: 0 0 96px; }
+.pd-rm-pic img { width: 96px; height: auto; display: block; border-radius: 6px; }
+.pd-rm-r { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.pd-rm-acts { margin: 0; }
 /* the back sign: 部位卡 bronze, 指令卡 slate; the level as a roman numeral */
 .pd-back { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 90px; border-radius: 8px; border: 2px solid; line-height: 1.1; box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
 .pd-back small { font-size: .72rem; font-weight: 700; }
