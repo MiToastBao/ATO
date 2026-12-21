@@ -2185,6 +2185,9 @@ html.side-dragging, html.side-dragging * { user-select: none; -webkit-user-selec
 .pd-mods-ed .pd-mod-t { flex: 1; }
 /* 修正清單 #933: 移除區 */
 .pd-rm-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 0; }
+/* 修正清單 #941: the card's name on one line, why it is listed under it (narrow screens) */
+.pd-rm-nm { display: flex; flex-direction: column; line-height: 1.35; }
+.pd-rm-nm small { font-weight: 400; }
 .pd-rm { list-style: none; margin: 0; padding: 0; }
 .pd-rm li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
 .pd-rm li:first-child { border-top: 0; }

@@ -1,6 +1,6 @@
 // Offline cache for the app shell. Data lives in IndexedDB, not here.
-const CACHE = 'ato-web-1.0.143-ae8ec1c6';
-const SHELL = ['./', './index.html', './app.js?v=1.0.143-ae8ec1c6', './app.css?v=1.0.143-ae8ec1c6', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-512.png', './icon-maskable-512.png'];
+const CACHE = 'ato-web-1.0.144-3a586656';
+const SHELL = ['./', './index.html', './app.js?v=1.0.144-3a586656', './app.css?v=1.0.144-3a586656', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
