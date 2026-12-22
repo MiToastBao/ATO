@@ -2284,6 +2284,12 @@ html.side-dragging, html.side-dragging * { user-select: none; -webkit-user-selec
 /* 修正清單 #923: the 激化加值 inside a 修正值, under its number */
 .pd-mod-e { display: block; font-size: .85em; font-weight: 400; line-height: 1.15; }
 
+/* 修正清單 #954: 治療 — the wound pile listed top first, one picked */
+.pd-heal-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pd-heal-row { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line, #c9bfae); border-radius: 8px; background: var(--card, #fff); color: inherit; font: inherit; cursor: pointer; }
+.pd-heal-row.on { border-color: var(--accent, #2f6b5e); box-shadow: inset 0 0 0 2px var(--accent, #2f6b5e); font-weight: 700; }
+.pd-heal-i { flex: 0 0 auto; min-width: 3.5em; font-size: .85em; opacity: .75; }
+
 /* tech.css */
 /* technology + armory panels: official icons (tech.jsx) */
 
